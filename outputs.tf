@@ -18,6 +18,14 @@ output "public_ip_lookup_domain_name_label" {
   description = "Map of domain_name_label values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no domain_name_label are omitted"
   value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.domain_name_label if v.domain_name_label != null && length(v.domain_name_label) > 0 }
 }
+output "public_ip_lookup_domain_name_label_scope" {
+  description = "Map of domain_name_label_scope values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no domain_name_label_scope are omitted"
+  value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.domain_name_label_scope if v.domain_name_label_scope != null && length(v.domain_name_label_scope) > 0 }
+}
+output "public_ip_lookup_edge_zone" {
+  description = "Map of edge_zone values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no edge_zone are omitted"
+  value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.edge_zone if v.edge_zone != null && length(v.edge_zone) > 0 }
+}
 output "public_ip_lookup_fqdn" {
   description = "Map of fqdn values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no fqdn are omitted"
   value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.fqdn if v.fqdn != null && length(v.fqdn) > 0 }
@@ -46,6 +54,10 @@ output "public_ip_lookup_name" {
   description = "Map of name values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no name are omitted"
   value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.name if v.name != null && length(v.name) > 0 }
 }
+output "public_ip_lookup_public_ip_prefix_id" {
+  description = "Map of public_ip_prefix_id values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no public_ip_prefix_id are omitted"
+  value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.public_ip_prefix_id if v.public_ip_prefix_id != null && length(v.public_ip_prefix_id) > 0 }
+}
 output "public_ip_lookup_resource_group_name" {
   description = "Map of resource_group_name values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no resource_group_name are omitted"
   value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.resource_group_name if v.resource_group_name != null && length(v.resource_group_name) > 0 }
@@ -57,6 +69,10 @@ output "public_ip_lookup_reverse_fqdn" {
 output "public_ip_lookup_sku" {
   description = "Map of sku values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no sku are omitted"
   value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.sku if v.sku != null && length(v.sku) > 0 }
+}
+output "public_ip_lookup_sku_tier" {
+  description = "Map of sku_tier values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no sku_tier are omitted"
+  value       = { for k, v in data.azurerm_public_ip.public_ip_lookup : k => v.sku_tier if v.sku_tier != null && length(v.sku_tier) > 0 }
 }
 output "public_ip_lookup_tags" {
   description = "Map of tags values across all public_ip_lookup, keyed the same as var.public_ip_lookup except keys with no tags are omitted"
